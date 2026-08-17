@@ -10,19 +10,35 @@ Project 11 from the Loop Engineering crash course.
 - **Token shown once** — generated and stored in gitignored `b-token.txt`.
 - **Only your decision fires B** — if you reject, B does NOT run.
 
-## Run the full gate (one command)
+## Useful discussion points
+
+- **What did "you decide" mean here?** In this project, the human decides *approve or reject* the draft. That single yes/no is the gate.
+- **What more could you decide in a real loop?**
+  - Merge or not (merge this PR into main?)
+  - Which fix to keep (pick candidate A, B, or C)
+  - How much to spend (allow 10 more attempts?)
+  - What to touch (allow editing the database config?)
+  - Who to notify (post to Slack, or email only me?)
+  - When to run (now, or wait until morning?)
+- **The key rule:** the loop does the tireless work (drafting, checking, retrying); the human makes the risky, irreversible, or judgment calls.
+
+## Testing procedure (all steps)
+
+### Full gate (one command)
 
 ```powershell
 .\gate.ps1
 ```
 
-It will:
-1. Generate the token (shown once).
-2. Run Routine A (draft).
-3. Show the draft and ask: **Approve and fire Routine B? (y/n)**.
-4. If `y` → fires B with the token. If `n` → B is NOT fired (gate held).
+Steps inside `gate.ps1`:
 
-## Run manually (step by step)
+1. **Generate token** — shown once, stored in `b-token.txt`.
+2. **Run Routine A** — drafts `draft-summary.md` on `claude/draft`.
+3. **Human review** — the draft is printed, then it asks: `Approve and fire Routine B? (y/n)`.
+4. **Approve** (`y`) → fires B with the token → `approved-summary.md` created.
+5. **Reject** (`n`) → B does NOT fire → "gate held" message.
+
+### Manual (step by step)
 
 ```powershell
 .\generate-token.ps1
@@ -30,6 +46,10 @@ It will:
 # Review the draft, then:
 .\fire-b.ps1 -Token <TOKEN>
 ```
+
+## Did we use GitHub?
+
+No. This project is **local-only**, like Projects 1–5 and 7–10. It simulates the two-routine gate with PowerShell + local git branches. No remote, no GitHub Actions, no cloud.
 
 ## The lesson
 
